@@ -40,10 +40,16 @@ const bookAppointment = async (req, res) => {
     // Using service role key to completely bypass the database RLS INSERT restrictions!
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Resolve hospital ID dynamically if hospital details are provided
+    // Resolve the hospital. Hospitals from the Pune database arrive with their
+    // real id — use it directly (names are not unique: chains have branches).
     let resolvedHospitalId = null;
 
-    if (hospital && hospital.name) {
+    if (Number.isInteger(Number(hospital_id)) && Number(hospital_id) > 0) {
+      const { data: byId } = await supabase.from('hospitals').select('id').eq('id', Number(hospital_id)).limit(1);
+      if (byId && byId.length > 0) resolvedHospitalId = byId[0].id;
+    }
+
+    if (!resolvedHospitalId && hospital && hospital.name) {
       // Find if hospital already exists in DB by name
       const { data: existingHosp, error: findError } = await supabase
         .from('hospitals')
@@ -127,12 +133,12 @@ const bookAppointment = async (req, res) => {
       const mailOptions = {
         from: process.env.EMAIL_USER,
         to: email,
-        subject: 'Appointment Booking Confirmation - ArogyaConnect',
+        subject: 'Your visit request - ArogyaConnect',
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 10px;">
-            <h2 style="color: #2563eb;">Appointment Confirmed!</h2>
+            <h2 style="color: #2563eb;">Visit request saved</h2>
             <p>Dear <strong>${name}</strong>,</p>
-            <p>Your appointment has been successfully scheduled.</p>
+            <p>Your visit request has been saved in ArogyaConnect. <strong>The hospital is not contacted automatically</strong> — please call them to confirm the time.</p>
             <div style="background-color: #f8fafc; padding: 15px; border-radius: 8px; margin: 20px 0;">
               <p style="margin: 5px 0;"><strong>Hospital:</strong> ${hospitalName}</p>
               <p style="margin: 5px 0;"><strong>Location/Address:</strong> ${data[0].hospitals?.location || 'Local Area'}</p>
@@ -140,7 +146,7 @@ const bookAppointment = async (req, res) => {
               <p style="margin: 5px 0;"><strong>Date & Time:</strong> ${formattedDate}</p>
               <p style="margin: 5px 0;"><strong>Reason:</strong> ${notes || 'Routine Checkup'}</p>
             </div>
-            <p>We wish you good health!</p>
+            <p>In an emergency, do not wait for an appointment: call 108 or 112.</p>
             <p>Best regards,<br><strong>ArogyaConnect Team</strong></p>
           </div>
         `

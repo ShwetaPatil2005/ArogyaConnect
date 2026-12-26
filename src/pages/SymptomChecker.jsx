@@ -51,14 +51,8 @@ export default function SymptomChecker() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [results, setResults] = useState(null);
   const [error, setError] = useState(null);
-  const [userLocation, setUserLocation] = useState(() => {
-    try {
-      const cached = localStorage.getItem('arogya_user_coords');
-      return cached ? JSON.parse(cached) : null;
-    } catch {
-      return null;
-    }
-  });
+  // Fresh location each visit (a remembered one can be stale or wrong).
+  const [userLocation, setUserLocation] = useState(null);
   const [nearbyHospitals, setNearbyHospitals] = useState([]);
 
   useEffect(() => {
@@ -68,7 +62,6 @@ export default function SymptomChecker() {
         (position) => {
           const loc = [position.coords.latitude, position.coords.longitude];
           setUserLocation(loc);
-          try { localStorage.setItem('arogya_user_coords', JSON.stringify(loc)); } catch { /* ignore */ }
         },
         (err) => console.error('Error getting location', err),
         { timeout: 5000 }
@@ -78,15 +71,21 @@ export default function SymptomChecker() {
 
   const locationQuery = userLocation ? `&lat=${userLocation[0]}&lng=${userLocation[1]}` : '';
 
-  const fetchNearby = async (specialtyLabel) => {
+  // Top matches from the ranking engine (condition + specialty aware).
+  const fetchNearby = async (triage) => {
     try {
-      const res = await fetch(`${API}/hospitals/nearby?specialization=${encodeURIComponent(specialtyLabel)}${locationQuery}`);
+      const q = new URLSearchParams({ limit: '3' });
+      if (triage.condition_code) q.set('condition', triage.condition_code);
+      if (triage.specialty) q.set('specialty', triage.specialty);
+      const res = await fetch(`${API}/hospitals/search?${q}${locationQuery}`);
       if (res.ok) {
         const data = await res.json();
-        setNearbyHospitals(Array.isArray(data) ? data.slice(0, 5).map((h) => h.name) : []);
+        setNearbyHospitals((data.hospitals || []).map((h) => ({
+          name: h.name, distance_km: h.distance_km, match: h.match,
+        })));
       }
     } catch (err) {
-      console.error('Error fetching nearby hospitals:', err);
+      console.error('Error fetching hospitals:', err);
     }
   };
 
@@ -117,7 +116,7 @@ export default function SymptomChecker() {
       }
 
       setResults(data);
-      if (data.urgency !== 'emergency' && data.specialty_label) fetchNearby(data.specialty_label);
+      fetchNearby(data);
 
       try {
         const history = JSON.parse(localStorage.getItem('arogya_symptom_history') || '[]');
@@ -140,7 +139,7 @@ export default function SymptomChecker() {
   const style = results ? URGENCY_STYLE[results.urgency] || URGENCY_STYLE.soon : null;
   const UrgencyIcon = style?.icon;
   const hospitalsLink = results
-    ? `/hospitals?specialty=${encodeURIComponent(results.specialty_label || '')}${results.condition_code ? `&condition=${results.condition_code}` : ''}${locationQuery}`
+    ? `/hospitals?specialty=${encodeURIComponent(results.specialty || '')}${results.condition_code ? `&condition=${results.condition_code}` : ''}${locationQuery}`
     : '/hospitals';
 
   return (
@@ -329,12 +328,17 @@ export default function SymptomChecker() {
                   <p className="text-blue-800 font-semibold text-xl mb-4">{results.specialty_label}</p>
                   {nearbyHospitals.length > 0 && (
                     <>
-                      <h4 className="text-xs font-bold text-blue-800 mb-2 uppercase tracking-wider">Nearby hospitals</h4>
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {nearbyHospitals.map((name, idx) => (
-                          <Link key={idx} to={`${hospitalsLink}&hospital=${encodeURIComponent(name)}`}
-                            className="bg-white hover:bg-blue-600 hover:text-white text-blue-700 text-sm px-3 py-1.5 rounded-xl font-bold border border-blue-100 transition-all">
-                            {name}
+                      <h4 className="text-xs font-bold text-blue-800 mb-2 uppercase tracking-wider">
+                        {nearbyHospitals[0].match ? 'Best matches near you' : 'Nearest hospitals'}
+                      </h4>
+                      <div className="flex flex-col gap-2 mb-4">
+                        {nearbyHospitals.map((h, idx) => (
+                          <Link key={idx} to={`${hospitalsLink}&hospital=${encodeURIComponent(h.name)}`}
+                            className="bg-white hover:border-blue-400 text-slate-800 text-sm px-3 py-2 rounded-xl border border-blue-100 transition-all flex items-center justify-between gap-2">
+                            <span className="font-bold">{idx + 1}. {h.name}</span>
+                            <span className="text-xs text-slate-500 whitespace-nowrap">
+                              {h.match ? `${h.match.required_met}/${h.match.required_total} needed · ` : ''}{h.distance_km != null ? `${h.distance_km} km` : ''}
+                            </span>
                           </Link>
                         ))}
                       </div>
