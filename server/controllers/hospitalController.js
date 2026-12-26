@@ -443,10 +443,10 @@ const getNearbyHospitals = async (req, res) => {
       }
     }
     
-    // Default to NYC if coordinates are still invalid
+    // Default to central Pune (the city ArogyaConnect covers) if coordinates are still invalid
     if (isNaN(uLat) || isNaN(uLng)) {
-      uLat = 40.7128;
-      uLng = -74.0060;
+      uLat = 18.5204;
+      uLng = 73.8567;
     }
 
     // Attempt cache hit by rounding coordinates to 2 decimal places (approx. 1.1 km accuracy)

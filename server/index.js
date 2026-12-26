@@ -24,6 +24,7 @@ app.get('/api/health', (req, res) => {
 // Register routes
 app.use('/api/users', userRoutes);
 app.use('/api/symptoms', symptomsRoutes);
+app.use('/api/triage', symptomsRoutes);
 app.use('/api/hospitals', hospitalRoutes);
 app.use('/api/appointments', appointmentRoutes);
 app.use('/api/chat', chatbotRoutes);
