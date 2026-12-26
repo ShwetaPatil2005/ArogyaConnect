@@ -29,7 +29,9 @@ export default function AIAssistant() {
     {
       id: 'welcome-page',
       role: 'assistant',
-      content: `### 👋 Welcome to ArogyaConnect AI Healthcare Navigator\n\nI am specially designed to support patients with 5 core healthcare capabilities:\n\n1. 🩺 **Basic Triage Support**: Describe symptoms to evaluate severity, detect red-flag emergencies, and determine the right medical department.\n2. 🏥 **Hospital Navigation**: Find real-time nearby hospitals with ICU, 3T MRI, Blood Banks, and shortest wait times.\n3. 📅 **Appointment Guidance**: Step-by-step assistance to schedule consultations and select specialists.\n4. 💡 **Health Recommendations**: Physician-aligned preventive care, daily hydration, sleep, and lifestyle guidance.\n5. ❓ **FAQ Automation**: Instant clarity on cashless TPA insurance, Ayushman Bharat PM-JAY, and platform tools.\n\nType your question below or click any of the 5 quick starters on the left to begin!`,
+      content: `### 👋 Welcome to ArogyaConnect AI Healthcare Navigator\n\nI am specially designed to support patients with 5 core healthcare capabilities:\n\n1. 🩺 **Basic Triage Support**: Describe symptoms to evaluate severity, detect red-flag emergencies, and determine the right medical department.\n2. 🏥 **Hospital Navigation**: Find Pune hospitals with the facilities your condition needs, from public data.\n3. 📅 **Appointment Guidance**: Step-by-step assistance to schedule consultations and select specialists.\n4. 💡 **Health Recommendations**: Safe, widely accepted wellness and prevention tips.\n5. ❓ **FAQs**: PM-JAY, CGHS, NABH and how ArogyaConnect works.
+
+In an emergency, call **108** or **112**.\n\nType your question below or click any of the 5 quick starters on the left to begin!`,
       triage_level: 'NORMAL',
       suggested_actions: [
         { label: 'Check in Symptom Checker', path: '/symptom-checker', icon: 'activity' },
@@ -132,7 +134,7 @@ export default function AIAssistant() {
         ],
         follow_ups: [
           'What are common symptoms of seasonal flu?',
-          'Which nearby hospital has shortest wait time?',
+          'Which hospitals accept PM-JAY?',
           'How do I schedule an appointment?'
         ]
       }
@@ -149,10 +151,10 @@ export default function AIAssistant() {
     },
     {
       title: '2. Hospital Navigation',
-      desc: 'Find facilities with ICU, 3T MRI & shortest wait times',
+      desc: 'Find hospitals with ICU and 24x7 emergency',
       icon: <Building2 className="w-5 h-5 text-indigo-600" />,
       color: 'indigo',
-      prompt: 'Which nearby hospitals have a 24/7 ICU, trauma center, and shortest emergency wait time?'
+      prompt: 'How do I find a Pune hospital with an ICU and 24x7 emergency?'
     },
     {
       title: '3. Appointment Guidance',
@@ -170,10 +172,10 @@ export default function AIAssistant() {
     },
     {
       title: '5. FAQ Automation',
-      desc: 'Cashless insurance, Ayushman Bharat & platform support',
+      desc: 'PM-JAY, CGHS & platform support',
       icon: <HelpCircle className="w-5 h-5 text-amber-600" />,
       color: 'amber',
-      prompt: 'Does ArogyaConnect support Cashless Insurance, Ayushman Bharat PM-JAY, and free booking?'
+      prompt: 'How can I find hospitals that accept Ayushman Bharat PM-JAY or CGHS?'
     }
   ];
 

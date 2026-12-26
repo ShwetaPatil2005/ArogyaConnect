@@ -201,7 +201,7 @@ export default function CompareHospitals() {
                     {hospitals.map((h) => (
                       <th key={h.id} className={`p-4 text-left align-top ${best?.id === h.id ? 'bg-green-50/60' : ''}`}>
                         <div className="flex items-start justify-between gap-2">
-                          <div className="text-base font-extrabold text-slate-800 leading-snug">{h.name}</div>
+                          <Link to={`/hospitals/${h.id}`} className="text-base font-extrabold text-slate-800 leading-snug hover:text-blue-700 hover:underline">{h.name}</Link>
                           <button onClick={() => setIds(ids.filter((x) => x !== h.id))} className="text-slate-400 hover:text-red-600 p-0.5" aria-label={`Remove ${h.name}`}><X className="w-4 h-4" /></button>
                         </div>
                         {ranked && <div className="text-xs font-bold text-blue-700 mt-1">Match score {h.score}/100</div>}

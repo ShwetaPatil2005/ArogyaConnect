@@ -29,7 +29,9 @@ export default function AIChatWidget() {
     {
       id: 'welcome',
       role: 'assistant',
-      content: `👋 Hello! I am **ArogyaConnect AI**, your dedicated healthcare navigator assistant.\n\nI am specially built to help you with:\n1. 🩺 **Basic Triage Support** (assess symptoms & suggest specialists)\n2. 🏥 **Hospital Navigation** (find nearby facilities with ICU/trauma)\n3. 📅 **Appointment Guidance** (step-by-step booking support)\n4. 💡 **Health Recommendations** (safe wellness & preventive tips)\n5. ❓ **FAQ Automation** (insurance, cashless TPA & platform help)\n\nHow can I help you today?`,
+      content: `👋 Hello! I am **ArogyaConnect AI**, your dedicated healthcare navigator assistant.\n\nI am specially built to help you with:\n1. 🩺 **Basic Triage Support** (assess symptoms & suggest specialists)\n2. 🏥 **Hospital Navigation** (find Pune hospitals with the facilities you need)\n3. 📅 **Appointment Guidance** (step-by-step booking support)\n4. 💡 **Health Recommendations** (safe wellness & preventive tips)\n5. ❓ **FAQs** (PM-JAY, CGHS & platform help)
+
+In an emergency, call **108** or **112**.\n\nHow can I help you today?`,
       triage_level: 'NORMAL',
       suggested_actions: [
         { label: 'Check Symptoms', path: '/symptom-checker', icon: 'activity' },
@@ -38,7 +40,7 @@ export default function AIChatWidget() {
       ],
       follow_ups: [
         'I have a fever and cough',
-        'Which hospital has the shortest wait time?',
+        'Which hospitals accept PM-JAY?',
         'How do I book an appointment?',
         'Does ArogyaConnect support Ayushman Bharat?'
       ]
@@ -120,7 +122,7 @@ export default function AIChatWidget() {
         {
           id: (Date.now() + 1).toString(),
           role: 'assistant',
-          content: `I'm having a brief connection delay, but I can still guide you:\n\n- 🩺 For symptom analysis: visit our [Symptom Checker](/symptom-checker)\n- 🏥 To find nearby facilities: check [Network Hospitals](/hospitals)\n- ⚖️ To compare costs & wait times: open [Compare Hospitals](/compare-hospitals)\n- 🚨 In a medical emergency: please dial **108 / 112** immediately.`,
+          content: `I'm having a brief connection delay, but I can still guide you:\n\n- 🩺 For symptom analysis: visit our [Symptom Checker](/symptom-checker)\n- 🏥 To find nearby facilities: check [Hospitals](/hospitals)\n- ⚖️ To compare facilities side by side: open [Compare Hospitals](/compare-hospitals)\n- 🚨 In a medical emergency: please dial **108 / 112** immediately.`,
           triage_level: 'NORMAL',
           suggested_actions: [
             { label: 'Find Nearby Hospitals', path: '/hospitals', icon: 'hospital' },
@@ -365,7 +367,7 @@ export default function AIChatWidget() {
               >
                 <input
                   type="text"
-                  placeholder="Ask symptoms, hospitals, wait times, FAQs..."
+                  placeholder="Ask about symptoms, hospitals, booking..."
                   value={inputMessage}
                   onChange={(e) => setInputMessage(e.target.value)}
                   className="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"

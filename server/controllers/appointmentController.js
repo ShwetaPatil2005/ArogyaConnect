@@ -15,7 +15,8 @@ const getMyAppointments = async (req, res) => {
       .from('appointments')
       .select(`
         *,
-        hospitals (name)
+        hospitals (id, name, address, phone, latitude, longitude),
+        visit_feedback (wait_minutes, outcome, rating, comments, created_at)
       `)
       .eq('patient_email', email)
       .order('appointment_date', { ascending: false });
@@ -35,8 +36,16 @@ const bookAppointment = async (req, res) => {
   try {
     const email = req.user.email;
     const name = req.user.user_metadata?.full_name || email;
-    const { hospital_id, doctor_id, appointment_date, notes, hospital } = req.body;
+    const { hospital_id, doctor_id, appointment_date, notes, hospital, triage_log_id } = req.body;
     
+    const when = new Date(appointment_date);
+    if (!appointment_date || isNaN(when.getTime())) {
+      return res.status(400).json({ error: 'Please choose a valid date and time.' });
+    }
+    if (when.getTime() < Date.now() - 5 * 60 * 1000) {
+      return res.status(400).json({ error: 'Please choose a time in the future.' });
+    }
+
     // Using service role key to completely bypass the database RLS INSERT restrictions!
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
@@ -111,7 +120,9 @@ const bookAppointment = async (req, res) => {
         doctor_id: doctor_id || 1, // Default if not provided
         appointment_date,
         notes,
-        status: 'Upcoming'
+        status: 'Upcoming',
+        // Link to the symptom check that led to this booking (anonymous log id).
+        triage_log_id: Number.isInteger(Number(triage_log_id)) && Number(triage_log_id) > 0 ? Number(triage_log_id) : null
       }])
       .select(`
         *,
@@ -166,7 +177,47 @@ const bookAppointment = async (req, res) => {
   }
 };
 
+// POST /api/appointments/:id/feedback  { wait_minutes, outcome, rating, comments }
+// After a visit, the patient reports what actually happened. This is data
+// ArogyaConnect collects itself (no hospital publishes it).
+const OUTCOMES = ['treated', 'referred_elsewhere', 'admitted', 'other'];
+
+const submitFeedback = async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const { wait_minutes, outcome, rating, comments } = req.body || {};
+    if (!Number.isInteger(id)) return res.status(400).json({ error: 'Invalid appointment.' });
+    if (outcome && !OUTCOMES.includes(outcome)) return res.status(400).json({ error: 'Invalid outcome.' });
+    const wait = wait_minutes === '' || wait_minutes == null ? null : Number(wait_minutes);
+    if (wait != null && (!Number.isInteger(wait) || wait < 0 || wait > 1440)) return res.status(400).json({ error: 'Wait time must be between 0 and 1440 minutes.' });
+    const stars = rating == null || rating === '' ? null : Number(rating);
+    if (stars != null && (!Number.isInteger(stars) || stars < 1 || stars > 5)) return res.status(400).json({ error: 'Rating must be 1 to 5.' });
+
+    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const { data: appt, error: findErr } = await supabase
+      .from('appointments').select('id, patient_email, appointment_date').eq('id', id).maybeSingle();
+    if (findErr) return res.status(500).json({ error: 'Could not load the appointment.' });
+    // Only the patient who booked it can give feedback, and only after the visit time.
+    if (!appt || appt.patient_email !== req.user.email) return res.status(404).json({ error: 'Appointment not found.' });
+    if (new Date(appt.appointment_date) > new Date()) return res.status(400).json({ error: 'You can give feedback after the visit.' });
+
+    const { data, error } = await supabase.from('visit_feedback').upsert({
+      appointment_id: id,
+      wait_minutes: wait,
+      outcome: outcome || null,
+      rating: stars,
+      comments: typeof comments === 'string' ? comments.slice(0, 1000) : null,
+    }, { onConflict: 'appointment_id' }).select().single();
+    if (error) return res.status(400).json({ error: error.message });
+    return res.status(200).json({ message: 'Thank you for your feedback.', feedback: data });
+  } catch (err) {
+    console.error('Feedback Error:', err);
+    return res.status(500).json({ error: 'Failed to save feedback.' });
+  }
+};
+
 module.exports = {
   getMyAppointments,
+  submitFeedback,
   bookAppointment
 };

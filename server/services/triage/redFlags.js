@@ -184,4 +184,15 @@ function checkRedFlags(text, context = {}) {
   return { level, matches, primary };
 }
 
-module.exports = { checkRedFlags, LEVEL_RANK, RULES };
+// First-aid guide for Emergency Mode: one entry per emergency condition, taken
+// from the same rules (so the steps match what the triage engine says).
+function firstAidGuide() {
+  const guide = {};
+  for (const r of RULES) {
+    if (r.level !== 'emergency' || !r.condition || guide[r.condition]) continue;
+    guide[r.condition] = { label: r.label, specialty: r.specialty, first_aid: r.first_aid, source: r.source };
+  }
+  return guide;
+}
+
+module.exports = { checkRedFlags, firstAidGuide, LEVEL_RANK, RULES };

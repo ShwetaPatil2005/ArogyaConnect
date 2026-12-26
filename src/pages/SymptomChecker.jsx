@@ -5,6 +5,7 @@ import {
   Phone, Siren, Stethoscope, BookOpen, HelpCircle, HeartPulse, ExternalLink, Info,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { saveLastTriage } from '../lib/triageStore';
 
 const API = 'http://127.0.0.1:3001/api';
 
@@ -116,6 +117,7 @@ export default function SymptomChecker() {
       }
 
       setResults(data);
+      saveLastTriage({ symptoms, age, sex, pregnant: sex === 'female' && pregnant }, data);
       fetchNearby(data);
 
       try {
@@ -139,7 +141,7 @@ export default function SymptomChecker() {
   const style = results ? URGENCY_STYLE[results.urgency] || URGENCY_STYLE.soon : null;
   const UrgencyIcon = style?.icon;
   const hospitalsLink = results
-    ? `/hospitals?specialty=${encodeURIComponent(results.specialty || '')}${results.condition_code ? `&condition=${results.condition_code}` : ''}${locationQuery}`
+    ? `/hospitals?specialty=${encodeURIComponent(results.specialty || '')}${results.condition_code ? `&condition=${results.condition_code}` : ''}${results.triage_id ? `&triage=${results.triage_id}` : ''}${locationQuery}`
     : '/hospitals';
 
   return (
@@ -350,6 +352,11 @@ export default function SymptomChecker() {
                     <ArrowRight className="w-5 h-5" />
                   </Link>
                 </div>
+
+                <Link to="/doctor-summary"
+                  className="w-full py-3 border-2 border-slate-200 hover:border-blue-300 text-slate-700 font-bold rounded-xl flex justify-center items-center gap-2">
+                  <FileText className="w-5 h-5" /> Doctor summary — print or share
+                </Link>
 
                 {results.sources?.length > 0 && (
                   <Section icon={BookOpen} title="Sources">

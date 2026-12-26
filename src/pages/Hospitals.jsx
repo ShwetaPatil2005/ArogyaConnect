@@ -1,22 +1,16 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import {
   Search, MapPin, Navigation, Calendar, Phone, Activity, Scale, X, ChevronRight,
   Info, AlertTriangle, ExternalLink, Siren, Database,
 } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import L from 'leaflet';
-import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
-import markerIcon from 'leaflet/dist/images/marker-icon.png';
-import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+import '../lib/leafletSetup';
 import { CapabilityChip, HospitalBadges, StatusLegend } from '../components/HospitalBits';
 import { API, directionsUrl, formatKm } from '../lib/hospitalUtils';
 import BookingModal from '../components/BookingModal';
-
-delete L.Icon.Default.prototype._getIconUrl;
-L.Icon.Default.mergeOptions({ iconUrl: markerIcon, iconRetinaUrl: markerIcon2x, shadowUrl: markerShadow });
 
 const PUNE = [18.5204, 73.8567];
 
@@ -336,7 +330,9 @@ export default function Hospitals() {
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-start justify-between gap-2">
-                        <h3 className="text-lg font-extrabold text-slate-800 leading-snug">{h.name}</h3>
+                        <h3 className="text-lg font-extrabold text-slate-800 leading-snug">
+                          <Link to={`/hospitals/${h.id}`} onClick={(e) => e.stopPropagation()} className="hover:text-blue-700 hover:underline">{h.name}</Link>
+                        </h3>
                         <span className="text-sm font-black text-blue-700 whitespace-nowrap flex items-center gap-1"><Navigation className="w-3.5 h-3.5" />{formatKm(h.distance_km)}</span>
                       </div>
                       {h.address && <p className="text-sm text-slate-500 mt-0.5 line-clamp-2">{h.address}</p>}
@@ -424,7 +420,8 @@ export default function Hospitals() {
 
       {bookingHospital && (
         <BookingModal hospital={bookingHospital}
-          defaultNotes={conditionInfo ? `Referred by the ArogyaConnect symptom checker (${conditionInfo.name}).` : ''}
+          triageId={Number(params.get('triage')) || null}
+          defaultNotes={params.get('triage') ? 'After an ArogyaConnect symptom check (see Doctor Summary).' : ''}
           onClose={() => setBookingHospital(null)} />
       )}
 

@@ -5,7 +5,7 @@ import { API } from '../lib/hospitalUtils';
 
 // Booking dialog shared by the Hospitals and Compare pages.
 // Sends the hospital's database id, so the right branch is always booked.
-export default function BookingModal({ hospital, defaultNotes = '', onClose }) {
+export default function BookingModal({ hospital, defaultNotes = '', triageId = null, onClose }) {
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [notes, setNotes] = useState(defaultNotes);
@@ -32,6 +32,7 @@ export default function BookingModal({ hospital, defaultNotes = '', onClose }) {
           hospital: { name: hospital.name, location: hospital.address || 'Pune' },
           appointment_date: when.toISOString(),
           notes: notes || 'Routine checkup',
+          triage_log_id: triageId,
         }),
       });
       const data = await res.json().catch(() => ({}));
