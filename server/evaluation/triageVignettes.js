@@ -85,11 +85,13 @@ function score(rows) {
   };
 }
 
-async function runMode(label, mode, form) {
-  const rows = [];
+async function runMode(label, mode, form, rows = [], onRow = () => {}) {
+  if (rows.length) console.log(`${label}: resuming at vignette ${rows.length + 1} of ${dataset.vignettes.length}`);
   for (const v of dataset.vignettes) {
+    if (rows.some((r) => r.id === v.id)) continue;
     const row = await runOne(v, mode, form);
     rows.push(row);
+    onRow(rows);
     process.stdout.write(row.predicted === row.gold ? '.' : row.predicted ? (RANK[row.predicted] < RANK[row.gold] ? 'U' : 'o') : '?');
     if (mode !== 'rules_only' && row.path !== 'red_flag') await sleep(DELAY_MS);
   }
@@ -98,18 +100,22 @@ async function runMode(label, mode, form) {
   return { label, mode, form, score: s, rows };
 }
 
-// Progress is saved after every mode, so an interrupted run (e.g. the machine
+// Progress is saved after every vignette, so an interrupted run (e.g. the machine
 // running low on memory) resumes where it stopped instead of starting over.
 const fs = require('fs');
 const path = require('path');
 const PROGRESS = path.join(__dirname, 'results', 'triage_vignettes.progress.json');
 
+// Saved after every vignette: { runs: [finished modes], partial: { label, rows } }.
 function loadProgress() {
-  try { return JSON.parse(fs.readFileSync(PROGRESS, 'utf8')); } catch { return []; }
+  try {
+    const p = JSON.parse(fs.readFileSync(PROGRESS, 'utf8'));
+    return Array.isArray(p) ? { runs: p, partial: null } : p; // older format: array of runs
+  } catch { return { runs: [], partial: null }; }
 }
-function saveProgress(runs) {
+function saveProgress(progress) {
   fs.mkdirSync(path.dirname(PROGRESS), { recursive: true });
-  fs.writeFileSync(PROGRESS, JSON.stringify(runs));
+  fs.writeFileSync(PROGRESS, JSON.stringify(progress));
 }
 
 async function main() {
@@ -120,11 +126,14 @@ async function main() {
     ...Array.from({ length: FULL_REPEATS }, (_, i) => [`Full system run ${i + 1} (full text)`, 'full', 'text']),
     ['Full system (condensed symptom lists)', 'full', 'simplified'],
   ];
-  const runs = loadProgress();
+  const progress = loadProgress();
+  const { runs } = progress;
   for (const [label, mode, form] of plan) {
     if (runs.some((r) => r.label === label)) { console.log(`${label}: already done (resumed)`); continue; }
-    runs.push(await runMode(label, mode, form));
-    saveProgress(runs);
+    const rows = progress.partial?.label === label ? progress.partial.rows : [];
+    runs.push(await runMode(label, mode, form, rows, (r) => { progress.partial = { label, rows: r }; saveProgress(progress); }));
+    progress.partial = null;
+    saveProgress(progress);
   }
 
   // Consistency of the deployed system across repeated runs.
