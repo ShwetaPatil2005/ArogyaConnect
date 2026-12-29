@@ -9,10 +9,10 @@
 // English letters. Medical content should be reviewed by a doctor.
 
 const P = {
-  chestPain: /chest (pain|pressure|tightness|heaviness|discomfort)|pain in (my |the )?chest|tight(ness)? in (my |the )?chest|crushing chest|squeezing (in|of) (my |the )?chest|chhati (me|mein|main) dard|chhatit dukh/,
+  chestPain: /chest (pain|pressure|tightness|heaviness|discomfort)|(elephant|weight|something heavy) (is )?(sitting |pressing )?on (my |his |her |the )?chest|pain in (my |the )?chest|tight(ness)? in (my |the )?chest|crushing chest|squeezing (in|of) (my |the )?chest|chhati (me|mein|main) dard|chhatit dukh/,
   cardiacAssoc: /sweat|left arm|arm pain|pain (in|down|spreading to) (my |the )?(left )?arm|jaw|neck|upper back|breathless|short(ness)? of breath|nausea|vomit|dizz|faint|ghabrahat/,
   heartAttack: /heart attack|cardiac arrest/,
-  stroke: /face (is )?(droop|drooping|dropping|fallen)|facial droop|droop(ing|y)? face|mouth (is )?(droop|twisted|tilted)|slurred speech|speech (is )?slurred|can'?t speak (properly|clearly)|cannot speak (properly|clearly)|sudden(ly)? (confus|weak|numb)|one side (of (my |the |his |her )?(body|face) )?(is )?(weak|numb|paraly)|(weak|numb)ness (on|in) one side|paraly[sz]|lakwa|sudden (loss of )?vision loss|suddenly (can'?t|cannot) see/,
+  stroke: /face (is )?(droop|drooping|dropping|fallen)|facial droop|droop(ing|y)? face|mouth (is )?(droop|twisted|tilted)|slurred speech|speech (is )?slurred|can'?t speak (properly|clearly)|cannot speak (properly|clearly)|sudden(ly)? (confus|weak|numb)|one side (of (my |the |his |her )?(body|face) )?(is )?(weak|numb|paraly)|(weak|numb)ness (on|in) one side|paraly[sz]|lakwa|sudden (loss of )?vision loss|suddenly (can'?t|cannot) see|(suddenly )?(can'?t|cannot|unable to) (lift|raise|move) (my |his |her |their )?(right |left )?(arm|leg|hand)|(words|speech) (are |is )?(coming out )?(jumbled|garbled|mixed up|not making sense)|jumbled (words|speech)/,
   cantBreathe: /can'?t breathe|cannot breathe|unable to breathe|not able to breathe|struggling to breathe|gasping|choking|blue lips|lips (are |turning )?blue|can'?t speak in full sentences|saans nahi|saans (nahi )?(aa|le) (raha|rahi|pa)|shwas (gheta|ghet) yet nahi/,
   breathless: /breathless|short(ness)? of breath|breathing (difficulty|problem|trouble)|difficulty (in )?breathing|hard to breathe|saans (phool|ki takleef)|dham lag|dhap lag/,
   unconscious: /unconscious|unresponsive|not responding|passed out and (not|won'?t)|(won'?t|will not|not) wak(e|ing) up|collapsed|behosh|shuddh (nahi|harpali)/,
@@ -24,7 +24,7 @@ const P = {
   headInjurySerious: /vomit|unconscious|confus|drows|seizure|fit|bleeding from (the )?(ear|nose)|clear fluid/,
   anaphylaxisSwelling: /(swelling|swollen) (of |in )?(the |my |his |her )?(lips?|tongue|throat|face|mouth)|(lips?|tongue|throat|face) (is |are |getting )?(swelling|swollen)|throat (is )?(closing|tight)/,
   allergy: /allerg|bee sting|wasp sting|after (eating|taking) (peanut|medicine|injection)/,
-  poisoning: /poison|overdose|over.?dose|swallowed (bleach|acid|pesticide|kerosene|phenyl|rat poison|battery|pills|tablets)|took too many (pills|tablets|sleeping pills)|drank (pesticide|poison|acid|kerosene|phenyl)|zeher|vish/,
+  poisoning: /poison|overdose|over.?dose|swallowed (bleach|acid|pesticide|kerosene|phenyl|rat poison|battery|pills|tablets)|took too many (pills|tablets|sleeping pills)|(swallowed|took|taken|ate) (about |around |nearly |over )?([1-9]\d+|ten|twenty|thirty|forty|fifty|a lot of|so many|too many|all (my|the)) (sleeping |blood pressure |bp |paracetamol |diabetes )?(pills|tablets)|drank (pesticide|poison|acid|kerosene|phenyl)|zeher|vish/,
   bite: /snake ?bite|bitten by (a )?snake|scorpion|saap ne kaata|saap chavla|vinchu/,
   burnSevere: /electric(al)? (shock|burn)|chemical burn|acid (burn|attack)|burn(s|ed|t)? (on|to) (the |my |his |her )?(face|neck|genital|whole)|large burn|deep burn|burn(s)? (all )?over (the |my |his |her )?body|fire accident/,
   pregnant: /pregnan|garbhvati|garodar|weeks? pregnant/,
@@ -34,7 +34,7 @@ const P = {
   fever: /fever|high temperature|temperature of|bukhar|taap/,
   meningSepsis: /stiff neck|neck (is )?stiff|rash (that )?(does ?n'?t|won'?t|doesn'?t) fade|non.?blanching|purple (rash|spots)|very (drowsy|sleepy|confused)|confus|mottled|cold (hands and feet|and clammy)|(skin|lips) (is |are )?(blue|grey|pale)/,
   thunderclap: /worst headache|sudden (and )?severe headache|thunderclap|headache like (being )?hit|sudden (very )?bad headache/,
-  selfHarm: /suicid|kill (my ?self|myself)|end (my|it) (life|all)|want to die|self.?harm|hurt myself|no reason to live|marna chahta|marna chahti|jeev dyaycha/,
+  selfHarm: /suicid|kill (my ?self|myself)|end (my|it) (life|all)|want to die|self.?harm|hurt myself|no reason to live|no point (in )?(living|going on)|(thinking|thought) (about|of) (ending|taking) (it|my life|my own life)|ending it all|(don'?t|do not) want to (live|be alive)|marna chahta|marna chahti|jeev dyaycha/,
   heatSevere: /(heat|sun) ?stroke|(heat|sun|summer|hot).{0,40}(confus|unconscious|collapsed|fainted|not sweating|fits?)/,
   dengueWarn: /bleeding gums|gum(s)? bleeding|nose ?bleed|bleeding from (the )?nose|blood in (stool|urine|vomit)|persistent vomiting|severe (stomach|abdominal) pain/,
   fractureSigns: /can'?t (put weight|walk|move)|cannot (put weight|walk|move)|bone (is )?(sticking out|visible|deformed)|deformed|looks (bent|out of shape)|fracture/,

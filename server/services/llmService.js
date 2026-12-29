@@ -6,12 +6,16 @@ const groq = new Groq({
     apiKey: process.env.GROQ_API_KEY
 });
 
-// Active models with automatic fallback support
-const MODELS = [
-    'openai/gpt-oss-120b',
-    'openai/gpt-oss-20b',
-    'qwen/qwen3.8-27b'
-];
+// Active models with automatic fallback support. LLM_MODELS (comma-separated)
+// overrides the list — the evaluation uses it to pin ONE model so results are
+// not mixed across models when a daily limit is reached.
+const MODELS = process.env.LLM_MODELS
+    ? process.env.LLM_MODELS.split(',').map((m) => m.trim()).filter(Boolean)
+    : [
+        'openai/gpt-oss-120b',
+        'openai/gpt-oss-20b',
+        'qwen/qwen3.8-27b'
+    ];
 
 /**
  * Creates chat completion with fallback across available models

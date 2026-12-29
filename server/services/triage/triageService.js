@@ -128,8 +128,14 @@ function emergencyResponse(flags) {
 /**
  * @param {string} symptoms
  * @param {{ageYears?: number, sex?: string, pregnant?: boolean}} context
+ * @param {{useRules?: boolean, useAI?: boolean, log?: boolean}} options
+ *   Evaluation switches (server/evaluation): the app always uses the defaults.
+ *   useRules=false -> AI only (no red flags, no minimum urgency)
+ *   useAI=false    -> rules only (no match -> "soon", the cautious default)
+ *   log=false      -> do not write to triage_logs
  */
-async function triage(symptoms, context = {}) {
+async function triage(symptoms, context = {}, options = {}) {
+  const { useRules = true, useAI = true, log = true } = options;
   const started = Date.now();
   const text = String(symptoms || '').trim().slice(0, 2000);
   const ctx = {
@@ -139,7 +145,7 @@ async function triage(symptoms, context = {}) {
   };
 
   // 1. Rules first.
-  const flags = checkRedFlags(text, ctx);
+  const flags = useRules ? checkRedFlags(text, ctx) : { level: null, matches: [], primary: null };
   let result;
   let path;
   let model = null;
@@ -148,6 +154,15 @@ async function triage(symptoms, context = {}) {
   if (flags.level === 'emergency') {
     path = 'red_flag';
     result = emergencyResponse(flags);
+  } else if (!useAI) {
+    // Rules-only baseline (evaluation): a minimum-urgency match, else "soon".
+    path = 'rules_only';
+    const strongest = flags.matches.find((m) => m.level === flags.level);
+    result = {
+      urgency: flags.level || 'soon', red_flag: false, crisis: false, summary: '', reasons: flags.matches.map((m) => m.label),
+      first_aid: [], self_care: [], see_doctor_if: [], follow_up_questions: [],
+      condition_code: strongest?.condition || null, specialty: strongest?.specialty || 'general_medicine', sources: [],
+    };
   } else {
     // 2. Retrieve guidance. 3. Ask the AI.
     const notes = retrieve(text);
@@ -236,7 +251,7 @@ async function triage(symptoms, context = {}) {
   const latency = Date.now() - started;
 
   // 5. Anonymous log (no user id, no email).
-  const triageId = await logTriage({
+  const triageId = !log ? null : await logTriage({
     symptoms_text: text,
     red_flag_triggered: path === 'red_flag',
     red_flags: flags.matches.map((m) => m.id),

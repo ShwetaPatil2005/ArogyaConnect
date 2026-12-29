@@ -6,7 +6,13 @@
   "scripts": {
     "start": "node --watch index.js",
     "test": "node --test tests/",
-    "import:hospitals": "node data-pipeline/run.js"
+    "import:hospitals": "node data-pipeline/run.js",
+    "eval:nearest": "node evaluation/nearestVsRight.js",
+    "eval:coverage": "node evaluation/coverage.js",
+    "eval:safety": "node evaluation/safetyProbe.js",
+    "eval:triage": "node evaluation/triageVignettes.js",
+    "eval:report": "node evaluation/report.js",
+    "eval:performance": "node evaluation/performance.js"
   },
   "keywords": [],
   "author": "",

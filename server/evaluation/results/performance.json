@@ -1,0 +1,30 @@
+{
+ "generated_at": "2026-12-26T17:48:52.133Z",
+ "note": "Measured over HTTP on the development machine (local backend, remote Supabase).",
+ "results": {
+  "search_ranked_heart_attack": {
+   "requests": 30,
+   "p50_ms": 23.3,
+   "p95_ms": 45.6,
+   "max_ms": 49.2
+  },
+  "search_distance_only": {
+   "requests": 30,
+   "p50_ms": 8.7,
+   "p95_ms": 11.5,
+   "max_ms": 12.3
+  },
+  "hospital_detail": {
+   "requests": 30,
+   "p50_ms": 233.1,
+   "p95_ms": 320.8,
+   "max_ms": 661
+  },
+  "triage_red_flag": {
+   "requests": 30,
+   "p50_ms": 249.5,
+   "p95_ms": 327.5,
+   "max_ms": 716.5
+  }
+ }
+}

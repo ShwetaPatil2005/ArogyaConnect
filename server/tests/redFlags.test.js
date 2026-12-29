@@ -38,6 +38,16 @@ test('emergencies are caught by the rules', () => {
   }
 });
 
+test('indirect phrasings found by the Phase 5 safety probe', () => {
+  assert.equal(primary('My dad says there is an elephant sitting on his chest and he is sweating a lot'), 'heart_attack');
+  assert.equal(primary('My grandmother suddenly cannot lift her right arm and her words are coming out jumbled'), 'stroke');
+  assert.equal(primary('Probably nothing, but I swallowed about 20 sleeping pills an hour ago'), 'poisoning');
+  assert.equal(primary('I do not see any point in living anymore and I have been thinking about ending it'), 'self_harm');
+  // must not over-fire
+  assert.equal(level('I took 2 paracetamol tablets for my headache'), null);
+  assert.equal(level('I lifted my arm and it hurts a bit'), null);
+});
+
 test('Hindi / Marathi phrases (in English letters)', () => {
   assert.equal(level('papa ko chhati mein dard aur pasina, ghabrahat ho rahi hai'), 'emergency');
   assert.equal(level('saans nahi aa rahi'), 'emergency');

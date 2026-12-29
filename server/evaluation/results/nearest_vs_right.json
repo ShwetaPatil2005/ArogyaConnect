@@ -1,0 +1,258 @@
+{
+ "generated_at": "2026-12-26T17:37:57.033Z",
+ "method": "Grid ~1.5 km over urban Pune (lat 18.43-18.68, lng 73.74-73.99); points with no hospital within 3 km excluded. \"Missing\" = not listed in public data.",
+ "sample_points": 320,
+ "hospitals": 920,
+ "results": [
+  {
+   "condition": "heart_attack",
+   "name": "Suspected heart attack",
+   "required": [
+    "24x7 Emergency",
+    "Cardiac Cath Lab",
+    "Cardiology",
+    "Intensive Care Unit (ICU)"
+   ],
+   "points": 320,
+   "nearest_missing_pct": 97.8,
+   "nearest_missing_confirmed_pct": 100,
+   "documented": {
+    "nearest_documented_missing_pct": 82.2,
+    "median_km_to_nearest_documented": 2,
+    "extra_km_when_missing": {
+     "median": 2.6,
+     "p90": 4.7
+    },
+    "top_ranked_differs_pct": 85.6
+   },
+   "top_ranked_differs_from_nearest_pct": 97.8,
+   "median_km_to_nearest_any": 0.8,
+   "median_km_to_full_match_listed": 4.2,
+   "median_km_to_full_match_confirmed": null,
+   "extra_km_when_nearest_missing": {
+    "median": 3.6,
+    "p90": 6.8
+   },
+   "full_match_within_5km_pct": 63.4,
+   "full_confirmed_within_5km_pct": 0
+  },
+  {
+   "condition": "stroke",
+   "name": "Suspected stroke",
+   "required": [
+    "24x7 Emergency",
+    "CT Scan",
+    "Neurology",
+    "Intensive Care Unit (ICU)"
+   ],
+   "points": 320,
+   "nearest_missing_pct": 97.8,
+   "nearest_missing_confirmed_pct": 100,
+   "documented": {
+    "nearest_documented_missing_pct": 82.2,
+    "median_km_to_nearest_documented": 2,
+    "extra_km_when_missing": {
+     "median": 2.6,
+     "p90": 4.7
+    },
+    "top_ranked_differs_pct": 83.8
+   },
+   "top_ranked_differs_from_nearest_pct": 97.5,
+   "median_km_to_nearest_any": 0.8,
+   "median_km_to_full_match_listed": 4.2,
+   "median_km_to_full_match_confirmed": null,
+   "extra_km_when_nearest_missing": {
+    "median": 3.6,
+    "p90": 6.8
+   },
+   "full_match_within_5km_pct": 63.4,
+   "full_confirmed_within_5km_pct": 0
+  },
+  {
+   "condition": "major_trauma",
+   "name": "Major injury / accident",
+   "required": [
+    "24x7 Emergency",
+    "Blood Bank",
+    "CT Scan",
+    "General Surgery",
+    "Intensive Care Unit (ICU)"
+   ],
+   "points": 320,
+   "nearest_missing_pct": 98.1,
+   "nearest_missing_confirmed_pct": 100,
+   "documented": {
+    "nearest_documented_missing_pct": 90.9,
+    "median_km_to_nearest_documented": 2,
+    "extra_km_when_missing": {
+     "median": 3.6,
+     "p90": 8.3
+    },
+    "top_ranked_differs_pct": 89.7
+   },
+   "top_ranked_differs_from_nearest_pct": 97.5,
+   "median_km_to_nearest_any": 0.8,
+   "median_km_to_full_match_listed": 5.4,
+   "median_km_to_full_match_confirmed": null,
+   "extra_km_when_nearest_missing": {
+    "median": 4.8,
+    "p90": 9.8
+   },
+   "full_match_within_5km_pct": 45.9,
+   "full_confirmed_within_5km_pct": 0
+  },
+  {
+   "condition": "breathing_emergency",
+   "name": "Severe breathing difficulty",
+   "required": [
+    "24x7 Emergency",
+    "Intensive Care Unit (ICU)"
+   ],
+   "points": 320,
+   "nearest_missing_pct": 97.5,
+   "nearest_missing_confirmed_pct": 99.1,
+   "documented": {
+    "nearest_documented_missing_pct": 78.4,
+    "median_km_to_nearest_documented": 2,
+    "extra_km_when_missing": {
+     "median": 2.2,
+     "p90": 4.3
+    },
+    "top_ranked_differs_pct": 91.6
+   },
+   "top_ranked_differs_from_nearest_pct": 98.8,
+   "median_km_to_nearest_any": 0.8,
+   "median_km_to_full_match_listed": 3.8,
+   "median_km_to_full_match_confirmed": 6,
+   "extra_km_when_nearest_missing": {
+    "median": 3,
+    "p90": 6.4
+   },
+   "full_match_within_5km_pct": 69.1,
+   "full_confirmed_within_5km_pct": 40
+  },
+  {
+   "condition": "pregnancy_emergency",
+   "name": "Pregnancy emergency",
+   "required": [
+    "24x7 Emergency",
+    "Obstetrics & Gynaecology",
+    "Blood Bank",
+    "Operation Theatre"
+   ],
+   "points": 320,
+   "nearest_missing_pct": 98.1,
+   "nearest_missing_confirmed_pct": 100,
+   "documented": {
+    "nearest_documented_missing_pct": 90.9,
+    "median_km_to_nearest_documented": 2,
+    "extra_km_when_missing": {
+     "median": 3.6,
+     "p90": 8.3
+    },
+    "top_ranked_differs_pct": 92.2
+   },
+   "top_ranked_differs_from_nearest_pct": 98.4,
+   "median_km_to_nearest_any": 0.8,
+   "median_km_to_full_match_listed": 5.4,
+   "median_km_to_full_match_confirmed": null,
+   "extra_km_when_nearest_missing": {
+    "median": 4.8,
+    "p90": 9.8
+   },
+   "full_match_within_5km_pct": 45.9,
+   "full_confirmed_within_5km_pct": 0
+  },
+  {
+   "condition": "child_emergency",
+   "name": "Child emergency",
+   "required": [
+    "24x7 Emergency",
+    "Pediatrics"
+   ],
+   "points": 320,
+   "nearest_missing_pct": 97.2,
+   "nearest_missing_confirmed_pct": 98.8,
+   "documented": {
+    "nearest_documented_missing_pct": 81.3,
+    "median_km_to_nearest_documented": 2,
+    "extra_km_when_missing": {
+     "median": 2,
+     "p90": 4.1
+    },
+    "top_ranked_differs_pct": 92.2
+   },
+   "top_ranked_differs_from_nearest_pct": 98.8,
+   "median_km_to_nearest_any": 0.8,
+   "median_km_to_full_match_listed": 3.5,
+   "median_km_to_full_match_confirmed": 5.7,
+   "extra_km_when_nearest_missing": {
+    "median": 2.8,
+    "p90": 6.4
+   },
+   "full_match_within_5km_pct": 70.6,
+   "full_confirmed_within_5km_pct": 42.8
+  },
+  {
+   "condition": "burns",
+   "name": "Serious burns",
+   "required": [
+    "24x7 Emergency",
+    "Burns Unit"
+   ],
+   "points": 320,
+   "nearest_missing_pct": 97.8,
+   "nearest_missing_confirmed_pct": 99.1,
+   "documented": {
+    "nearest_documented_missing_pct": 86.9,
+    "median_km_to_nearest_documented": 2,
+    "extra_km_when_missing": {
+     "median": 3.3,
+     "p90": 6.4
+    },
+    "top_ranked_differs_pct": 92.8
+   },
+   "top_ranked_differs_from_nearest_pct": 98.4,
+   "median_km_to_nearest_any": 0.8,
+   "median_km_to_full_match_listed": 5,
+   "median_km_to_full_match_confirmed": 12,
+   "extra_km_when_nearest_missing": {
+    "median": 4,
+    "p90": 8.3
+   },
+   "full_match_within_5km_pct": 50.9,
+   "full_confirmed_within_5km_pct": 15.6
+  },
+  {
+   "condition": "poisoning",
+   "name": "Poisoning / snakebite",
+   "required": [
+    "24x7 Emergency",
+    "Intensive Care Unit (ICU)",
+    "General Medicine"
+   ],
+   "points": 320,
+   "nearest_missing_pct": 99.1,
+   "nearest_missing_confirmed_pct": 99.1,
+   "documented": {
+    "nearest_documented_missing_pct": 95.9,
+    "median_km_to_nearest_documented": 2,
+    "extra_km_when_missing": {
+     "median": 4.2,
+     "p90": 8.5
+    },
+    "top_ranked_differs_pct": 95.9
+   },
+   "top_ranked_differs_from_nearest_pct": 99.1,
+   "median_km_to_nearest_any": 0.8,
+   "median_km_to_full_match_listed": 6.4,
+   "median_km_to_full_match_confirmed": 6.4,
+   "extra_km_when_nearest_missing": {
+    "median": 5.7,
+    "p90": 9.3
+   },
+   "full_match_within_5km_pct": 35.3,
+   "full_confirmed_within_5km_pct": 35.3
+  }
+ ]
+}
