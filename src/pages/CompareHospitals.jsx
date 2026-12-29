@@ -247,7 +247,6 @@ export default function CompareHospitals() {
                     {hospitals.map((h) => (
                       <td key={h.id} className="p-4 text-sm">
                         {h.phone ? <a href={`tel:${h.phone}`} className="font-bold text-green-700 flex items-center gap-1"><Phone className="w-3.5 h-3.5" /> {h.phone}</a> : <span className="text-slate-400">Phone not listed</span>}
-                        {h.website && <a href={h.website} target="_blank" rel="noopener noreferrer" className="text-blue-700 text-xs flex items-center gap-1 mt-1">Website <ExternalLink className="w-3 h-3" /></a>}
                       </td>
                     ))}
                   </tr>

@@ -4,7 +4,7 @@ import { MapContainer, TileLayer, Marker } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import '../lib/leafletSetup';
 import {
-  ArrowLeft, MapPin, Phone, Globe, Navigation, Calendar, ShieldCheck, Database, ExternalLink, Info, Landmark,
+  ArrowLeft, MapPin, Phone, Navigation, Calendar, ShieldCheck, Database, ExternalLink, Info, Landmark,
 } from 'lucide-react';
 import { API, STATUS, directionsUrl } from '../lib/hospitalUtils';
 import { HospitalBadges, StatusLegend } from '../components/HospitalBits';
@@ -72,7 +72,6 @@ export default function HospitalDetail() {
             <div className="flex flex-wrap gap-2 mt-5">
               {h.phone && <a href={`tel:${h.phone}`} className="px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl flex items-center gap-2"><Phone className="w-4 h-4" /> {h.phone}</a>}
               <a href={directionsUrl(h)} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 border border-slate-200 text-slate-700 font-bold rounded-xl flex items-center gap-2 hover:bg-slate-50"><Navigation className="w-4 h-4" /> Directions</a>
-              {h.website && <a href={h.website} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 border border-slate-200 text-slate-700 font-bold rounded-xl flex items-center gap-2 hover:bg-slate-50"><Globe className="w-4 h-4" /> Website</a>}
               <button onClick={() => (localStorage.getItem('arogya_auth_token') ? setBooking(true) : navigate('/login'))}
                 className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl flex items-center gap-2"><Calendar className="w-4 h-4" /> Book a visit</button>
             </div>
