@@ -127,7 +127,3 @@ server/
 - Facility data comes only from public lists. "Not listed" doesn't prove a hospital lacks a facility. Live bed availability, wait times and prices aren't public, so the app doesn't show them.
 - The red-flag rules and guidance are based on NHS/WHO material but haven't yet been reviewed by a clinician.
 - Visit requests are saved in the app. The hospital is not contacted automatically.
-
-## Team
-
-Final-year project. Original version by Pratik Vathare; ArogyaConnect 2.0 (Pune data, safe triage, condition-aware ranking, evaluation) by Shweta Patil and team.
